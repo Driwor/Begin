@@ -1,0 +1,42 @@
+
+import React from 'react';
+
+interface BinkyIconProps {
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  className?: string;
+}
+
+const BinkyIcon: React.FC<BinkyIconProps> = ({ size = 'md', className = '' }) => {
+  const sizeMap = {
+    sm: 'w-6 h-6',
+    md: 'w-10 h-10',
+    lg: 'w-14 h-14',
+    xl: 'w-20 h-20'
+  };
+
+  return (
+    <div className={`${sizeMap[size]} ${className} relative overflow-hidden bg-[#1a1a1a] rounded-[30%] flex items-center justify-center shadow-inner`}>
+      {/* Scanline Effect */}
+      <div className="absolute inset-0 pointer-events-none opacity-20" 
+           style={{ background: 'repeating-linear-gradient(0deg, transparent, transparent 1px, #000 2px)' }}>
+      </div>
+      
+      <svg viewBox="0 0 100 100" className="w-[80%] h-[80%] drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]">
+        {/* Eyes */}
+        <ellipse cx="25" cy="45" rx="10" ry="14" fill="#22d3ee" />
+        <ellipse cx="75" cy="45" rx="10" ry="14" fill="#22d3ee" />
+        
+        {/* Mouth */}
+        <path 
+          d="M 35 65 Q 50 80 65 65" 
+          stroke="#22d3ee" 
+          strokeWidth="6" 
+          fill="none" 
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+};
+
+export default BinkyIcon;

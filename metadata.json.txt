@@ -1,0 +1,5 @@
+{
+  "name": "Begin - Master Business",
+  "description": "A professional business learning platform to master Design, Sales, Operations, Finance, and Marketing with AI-powered mentorship and interactive lessons.",
+  "requestFramePermissions": []
+}

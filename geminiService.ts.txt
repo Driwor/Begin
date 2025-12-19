@@ -1,0 +1,54 @@
+
+export type CategoryType = 'Design' | 'Sales' | 'Operations' | 'Finance' | 'Marketing';
+
+export interface CategoryInfo {
+  id: CategoryType;
+  title: string;
+  icon: string;
+  description: string;
+  color: string;
+}
+
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctAnswer: number;
+}
+
+export interface Lesson {
+  id: string;
+  title: string;
+  content: string;
+  category: CategoryType;
+  quiz: QuizQuestion[];
+  isCompleted: boolean;
+  topic: string;
+}
+
+export interface LessonMetadata {
+  id: string;
+  title: string;
+  order: number;
+}
+
+export interface Module {
+  id: string;
+  title: string;
+  lessons: LessonMetadata[];
+}
+
+export interface UserProfile {
+  name: string;
+  category: CategoryType | null;
+  xp: number;
+  level: number;
+  balance: number;
+  language: string;
+  completedLessons: string[];
+}
+
+export interface Language {
+  code: string;
+  name: string;
+  flag: string;
+}
